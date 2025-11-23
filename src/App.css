@@ -60,13 +60,22 @@ body {
 .pin-input {
   width: 100%;
   padding: 14px;
-  border: 1px solid #ddd;
+  border: 2px solid #ddd;
   border-radius: 12px;
-  margin: 20px 0;
-  font-size: 18px;
+  margin: 15px 0 25px 0;
+  font-size: 24px;
   text-align: center;
+  /* Key change: Reduce letter-spacing for standard password hiding appearance */
+  letter-spacing: 2px; 
+  transition: border-color 0.3s;
+  outline: none;
+  /* Ensure font is monospaced for consistent alignment if needed, though browser handles password display */
+  font-family: monospace; 
 }
 
+.pin-input:focus {
+  border-color: #4a7dff;
+}
 /* Buttons */
 .btn-primary {
   width: 100%;
@@ -185,4 +194,117 @@ body {
   margin-bottom: 20px;
   border-radius: 14px;
   cursor: pointer;
+}
+.send-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.qr-box {
+  width: 170px;
+  height: 170px;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.login-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Retained the pleasing background gradient */
+  background: linear-gradient(135deg, #eef3ff, #dce8ff);
+}
+
+.login-wrapper {
+  text-align: center;
+}
+
+.login-title {
+  font-size: 38px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #1a202c; /* Added a distinct color */
+}
+
+.login-subtitle {
+  font-size: 15px;
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* --- New: Styling for the Login Card --- */
+.login-card {
+  background: #fff;
+  padding: 30px 40px; /* Increased padding */
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Subtle 3D effect */
+  max-width: 350px;
+  width: 100%;
+}
+
+.pin-label {
+  display: block; /* Make it take full width */
+  font-size: 15px;
+  color: #444;
+  font-weight: 500;
+  text-align: left; /* Align label to the left */
+  margin-bottom: 8px;
+}
+
+.pin-input {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #ddd; /* Slightly thicker border */
+  border-radius: 12px;
+  margin: 15px 0 25px 0; /* Adjusted margins */
+  font-size: 24px; /* Slightly larger font for PIN */
+  text-align: center;
+  letter-spacing: 12px; /* Increased letter spacing for better visual separation */
+  transition: border-color 0.3s;
+  outline: none;
+}
+
+.pin-input:focus {
+  border-color: #4a7dff; /* Highlight on focus */
+}
+
+/* --- New: Styling for the Primary Button --- */
+.btn-primary {
+  width: 100%;
+  padding: 15px;
+  background-color: #4a7dff; /* Stronger primary color */
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn-primary:hover {
+  background-color: #3b66cc;
+}
+
+.btn-primary:active {
+  transform: scale(0.99);
+}
+
+.btn-primary:disabled {
+  background-color: #a0a0a0; /* Grey out when disabled */
+  cursor: not-allowed;
 }
