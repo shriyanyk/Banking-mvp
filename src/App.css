@@ -1,38 +1,188 @@
-.App {
+/* Global */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f2f3f7;
+  margin: 0;
+}
+
+/* Page */
+.page {
+  padding: 20px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.back-btn {
+  margin-right: 12px;
+  border: none;
+  background: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* Splash */
+.splash-screen {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.splash-title {
+  font-size: 42px;
+  font-weight: 700;
+}
+
+.splash-sub {
+  color: #888;
+  margin-top: -5px;
+  font-size: 16px;
+}
+
+/* Login */
+.login-card {
+  background: white;
+  padding: 30px;
+  margin-top: 40px;
+  border-radius: 18px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.07);
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.pin-input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  margin: 20px 0;
+  font-size: 18px;
+  text-align: center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+/* Buttons */
+.btn-primary {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  background: linear-gradient(135deg, #4a6fff, #5f89ff);
+  border: none;
+  border-radius: 12px;
   color: white;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+/* Balance Card */
+.balance-card {
+  background: linear-gradient(135deg, #4a6fff, #6aa8ff);
+  padding: 25px;
+  color: white;
+  border-radius: 20px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.09);
+  margin-bottom: 25px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.main-balance {
+  font-size: 34px;
+  margin: 5px 0;
+}
+
+.acc-name {
+  opacity: 0.9;
+}
+
+/* Action Buttons */
+.action-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.action-btn {
+  flex: 1;
+  margin-right: 10px;
+  padding: 14px;
+  border: none;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.06);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.action-btn:last-child {
+  margin-right: 0;
+}
+
+/* Section Title */
+.section-title {
+  margin: 10px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Transactions */
+.tx-list {
+  background: white;
+  padding: 15px;
+  border-radius: 18px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.06);
+}
+
+.tx-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 5px;
+  border-bottom: 1px solid #eee;
+}
+
+.tx-item:last-child {
+  border-bottom: none;
+}
+
+.tx-left {
+  display: flex;
+  gap: 12px;
+}
+
+.tx-icon {
+  font-size: 24px;
+}
+
+.tx-desc {
+  font-size: 16px;
+}
+
+.tx-date {
+  color: #777;
+  font-size: 12px;
+}
+
+.tx-pos {
+  color: green;
+  font-weight: 600;
+}
+
+.tx-neg {
+  color: red;
+  font-weight: 600;
+}
+
+.mic-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  background: #222;
+  color: white;
+  border: none;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  cursor: pointer;
 }
