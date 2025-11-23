@@ -12,6 +12,7 @@ const MOCK_TRANSACTIONS = [
 export default function Dashboard() {
   const [listening, setListening] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
+  const [transcript, setTranscript] = useState("");
   const navigate = useNavigate();
 
   function startListening() {
@@ -22,27 +23,50 @@ export default function Dashboard() {
 
     const recognition = new window.webkitSpeechRecognition();
     recognition.lang = "en-US";
-    recognition.interimResults = false;
+    recognition.interimResults = true;
     recognition.continuous = false;
 
     recognition.start();
     setListening(true);
+    setTranscript("");
 
     recognition.onresult = (event) => {
-      const command = event.results[0][0].transcript.toLowerCase();
+      let interimTranscript = "";
+      let finalTranscript = "";
 
-      if (command.includes("balance") || command.includes("check balance")) {
-        navigate("/balance");
-      } else if (command.includes("send") || command.includes("send money")) {
-        navigate("/send");
-      } else if (command.includes("home") || command.includes("dashboard")) {
-        navigate("/dashboard");
-      } else {
-        alert("Command not recognized. Try: 'check balance', 'send money', or 'home'");
+      for (let i = 0; i < event.results.length; i++) {
+        const transcriptPiece = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finalTranscript += transcriptPiece;
+        } else {
+          interimTranscript += transcriptPiece;
+        }
+      }
+
+      setTranscript(finalTranscript || interimTranscript);
+
+      if (finalTranscript) {
+        const command = finalTranscript.toLowerCase();
+
+        setTimeout(() => {
+          if (command.includes("balance") || command.includes("check balance")) {
+            navigate("/balance");
+          } else if (command.includes("send") || command.includes("send money")) {
+            navigate("/send");
+          } else if (command.includes("home") || command.includes("dashboard")) {
+            navigate("/dashboard");
+          } else {
+            alert("Command not recognized. Try: 'check balance', 'send money', or 'home'");
+          }
+          setTranscript("");
+        }, 500);
       }
     };
 
-    recognition.onend = () => setListening(false);
+    recognition.onend = () => {
+      setListening(false);
+      setTimeout(() => setTranscript(""), 2000);
+    };
   }
 
   return (
@@ -97,6 +121,22 @@ export default function Dashboard() {
         </button>
       </div>
 
+      {/* Transcription Display */}
+      {(listening || transcript) && (
+        <div style={styles.transcriptBox}>
+          <div style={styles.transcriptContent}>
+            {transcript || "Speak now..."}
+          </div>
+          {listening && (
+            <div style={styles.waveform}>
+              <span style={styles.wave}></span>
+              <span style={styles.wave}></span>
+              <span style={styles.wave}></span>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Quick Actions */}
       <div style={styles.quickActions}>
         <button style={styles.quickActionBtn} onClick={() => navigate("/send")}>
@@ -142,6 +182,40 @@ export default function Dashboard() {
           ))}
         </div>
       </div>
+
+      <style>{`
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes wave {
+          0%, 100% {
+            height: 20px;
+          }
+          50% {
+            height: 32px;
+          }
+        }
+
+        .wave:nth-child(1) {
+          animation-delay: 0s;
+        }
+
+        .wave:nth-child(2) {
+          animation-delay: 0.2s;
+        }
+
+        .wave:nth-child(3) {
+          animation-delay: 0.4s;
+        }
+      `}</style>
     </div>
   );
 }
@@ -316,6 +390,40 @@ const styles = {
     fontSize: "16px",
     cursor: "pointer",
     transition: "all 0.3s",
+  },
+  transcriptBox: {
+    background: "white",
+    borderRadius: "16px",
+    padding: "20px",
+    marginBottom: "24px",
+    boxShadow: "0px 4px 16px rgba(74, 111, 255, 0.15)",
+    border: "2px solid #4a6fff",
+    animation: "fadeIn 0.3s ease-in",
+  },
+  transcriptContent: {
+    fontSize: "18px",
+    fontWeight: "500",
+    color: "#1a202c",
+    textAlign: "center",
+    minHeight: "32px",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  waveform: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: "4px",
+    marginTop: "16px",
+  },
+  wave: {
+    width: "4px",
+    height: "20px",
+    background: "#4a6fff",
+    borderRadius: "2px",
+    animation: "wave 1s ease-in-out infinite",
+    display: "inline-block",
   },
   quickActions: {
     display: "grid",
